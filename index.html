@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pista 000 — Informe confidencial</title>
+  <title>Pista Navideña Interactiva</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --text: #e6e8ee;
-      --muted: #9aa3b2;
-      --accent: #3ddc97;
-      --border: #2a2f3a;
+      --bg-top: #102a43;
+      --bg-bottom: #061423;
+      --paper: #fffdf7;
+      --ink: #1e293b;
+      --red: #c81e1e;
+      --red-dark: #991b1b;
+      --green: #166534;
+      --green-dark: #14532d;
+      --gold: #f59e0b;
     }
 
     * {
@@ -21,110 +24,368 @@
     }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, var(--bg-top), var(--bg-bottom));
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* Nieve animada de fondo */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .flake {
+      position: absolute;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(108dvh) rotate(360deg);
+      }
+    }
+
+    .scene {
+      position: relative;
+      width: min(560px, 100%);
+      height: min(400px, 76dvh);
+      perspective: 1500px;
+      z-index: 2;
+    }
+
+    /* Carta oculta detrás de las dos partes */
+    .letter {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      border-radius: 22px;
+      padding: 32px 28px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
       display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.45s ease 0.22s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    .scene.open .letter {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .letter-badge {
+      align-self: flex-start;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .letter h1 {
+      font-size: clamp(1.35rem, 4.2vw, 1.85rem);
+      color: var(--red);
+      line-height: 1.2;
+    }
+
+    .letter p {
+      line-height: 1.62;
+      font-size: clamp(0.96rem, 2.8vw, 1.06rem);
+      color: #334155;
+    }
+
+    .letter .signature {
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .reset-btn {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .sound-btn {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    /* Dos mitades interactivas */
+    .doors {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .door {
+      position: relative;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 720px;
-      width: 100%;
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 999px;
-      padding: 0.25rem 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 2rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .content p {
-      margin-bottom: 1.2rem;
-      font-size: 1.05rem;
-    }
-
-    .clue-box {
-      background-color: rgba(61, 220, 151, 0.08);
-      border-left: 4px solid var(--accent);
-      padding: 1.25rem;
-      border-radius: 0 8px 8px 0;
-      margin: 1.75rem 0;
-    }
-
-    .clue-box strong {
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.4rem;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    footer {
-      margin-top: 2rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      border: 2px solid rgba(255, 215, 0, 0.55);
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.28);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px;
       text-align: center;
+    }
+
+    .door.left {
+      background: linear-gradient(155deg, #ef4444, var(--red-dark));
+      border-radius: 22px 0 0 22px;
+      transform-origin: left center;
+    }
+
+    .door.right {
+      background: linear-gradient(155deg, #22c55e, var(--green-dark));
+      border-radius: 0 22px 22px 0;
+      transform-origin: right center;
+    }
+
+    .door:hover {
+      filter: brightness(1.08);
+    }
+
+    .door:active {
+      transform: scale(0.98);
+    }
+
+    .door .icon {
+      font-size: clamp(2.4rem, 7vw, 3.4rem);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+      animation: float 2.4s infinite ease-in-out;
+    }
+
+    .door.right .icon {
+      animation-delay: 0.4s;
+    }
+
+    .door .label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      opacity: 0.96;
+    }
+
+    .door .hint {
+      font-size: 0.78rem;
+      opacity: 0.82;
+    }
+
+    /* Estado abierto al tocar cualquiera de las dos partes */
+    .scene.open .doors {
+      pointer-events: none;
+    }
+
+    .scene.open .door.left {
+      transform: rotateY(-120deg);
+    }
+
+    .scene.open .door.right {
+      transform: rotateY(120deg);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.08); }
+    }
+
+    /* Destellos al abrir */
+    .sparkle {
+      position: fixed;
+      font-size: 1.25rem;
+      pointer-events: none;
+      z-index: 10;
+      animation: burst 0.9s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(180deg);
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">Acceso Restringido · Pista 000</span>
-    <h1>Informe confidencial</h1>
-    <p class="subtitle">Archivo inicial de la investigación — Edita este texto según necesites.</p>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
-    <section class="content">
+  <main class="scene" id="scene" aria-label="Pista navideña interactiva">
+    <section class="letter" id="letter">
+      <span class="letter-badge">🎄 Pista revelada</span>
+      <h1>¡Feliz Navidad! ✨</h1>
       <p>
-        Si estás leyendo esto, lograste acceder al primer registro. Este archivo contiene la base de la <strong>Pista 000</strong>.
+        Encontraste la entrada correcta. Detrás de estas dos puertas se escondía un mensaje especial para ti en esta Navidad.
       </p>
-
-      <div class="clue-box">
-        <strong>Nota principal</strong>
-        Aquí puedes escribir el mensaje secreto, las instrucciones o la pista que llevará al siguiente paso.
+      <p>
+        Que esta noche y todo el año que viene estén llenos de paz, alegría y momentos inolvidables junto a las personas que más quieres.
+      </p>
+      <p class="signature">Con todo cariño 🎁</p>
+      <div class="actions">
+        <button class="btn reset-btn" id="resetBtn" type="button">Volver a cerrar</button>
+        <button class="btn sound-btn" id="soundBtn" type="button">🔊 Sonido: ON</button>
       </div>
-
-      <p>
-        Puedes abrir este archivo en cualquier editor de texto o en el Bloc de notas para cambiar los títulos, los párrafos y los colores fácilmente.
-      </p>
     </section>
 
-    <footer>
-      Documento generado para la Pista 000
-    </footer>
+    <div class="doors">
+      <button class="door left" id="doorLeft" type="button" aria-label="Tocar parte izquierda para revelar la carta">
+        <span class="icon">🎁</span>
+        <span class="label">Parte 1</span>
+        <span class="hint">Toca para abrir</span>
+      </button>
+      <button class="door right" id="doorRight" type="button" aria-label="Tocar parte derecha para revelar la carta">
+        <span class="icon">🎄</span>
+        <span class="label">Parte 2</span>
+        <span class="hint">Toca para abrir</span>
+      </button>
+    </div>
   </main>
+
+  <script>
+    const scene = document.getElementById("scene");
+    const doorLeft = document.getElementById("doorLeft");
+    const doorRight = document.getElementById("doorRight");
+    const resetBtn = document.getElementById("resetBtn");
+    const soundBtn = document.getElementById("soundBtn");
+    const snowLayer = document.getElementById("snowLayer");
+
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    // Generar nieve animada
+    const flakes = ["❄", "❅", "❆", "✦"];
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = 10 + Math.random() * 14 + "px";
+      flake.style.opacity = 0.35 + Math.random() * 0.55;
+      flake.style.animationDuration = 6 + Math.random() * 8 + "s";
+      flake.style.animationDelay = Math.random() * 6 + "s";
+      snowLayer.appendChild(flake);
+    }
+
+    function playChime(notes = [523.25, 659.25, 783.99, 1046.5]) {
+      if (!soundEnabled) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.085 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.085 + 0.55);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.085);
+          osc.stop(now + idx * 0.085 + 0.6);
+        });
+      } catch (_) {
+        // Sin audio si el navegador lo bloquea
+      }
+    }
+
+    function spawnSparkles(x, y) {
+      const icons = ["✨", "⭐", "❄️", "🎄", "🎁"];
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("span");
+        s.className = "sparkle";
+        s.textContent = icons[Math.floor(Math.random() * icons.length)];
+        const angle = (Math.PI * 2 * i) / 14;
+        const dist = 60 + Math.random() * 90;
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+        s.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        s.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 950);
+      }
+    }
+
+    function openCard(e) {
+      if (scene.classList.contains("open")) return;
+      scene.classList.add("open");
+      const x = e.clientX || window.innerWidth / 2;
+      const y = e.clientY || window.innerHeight / 2;
+      spawnSparkles(x, y);
+      playChime([523.25, 659.25, 783.99, 1046.5]);
+    }
+
+    function closeCard() {
+      scene.classList.remove("open");
+      playChime([523.25, 392.0]);
+    }
+
+    doorLeft.addEventListener("click", openCard);
+    doorRight.addEventListener("click", openCard);
+    resetBtn.addEventListener("click", closeCard);
+
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
+    });
+  </script>
 </body>
 </html>
